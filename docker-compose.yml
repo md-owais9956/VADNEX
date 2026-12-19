@@ -1,0 +1,38 @@
+# Runs the API and dashboard in containers. The packet-capture engine is not
+# containerized: on Windows and macOS Docker Desktop runs inside a VM and
+# cannot capture host traffic. In this mode the API reports the engine as
+# "unavailable" until host-agent mode lands (see docs/architecture.md).
+#
+# Ports are published on 127.0.0.1 only. Do not change them to 0.0.0.0
+# without reading docs/security.md.
+
+services:
+  api:
+    build: ./apps/api
+    environment:
+      NETSCOPE_ENVIRONMENT: production
+      NETSCOPE_CORS_ORIGINS: '["http://127.0.0.1:3000","http://localhost:3000"]'
+    volumes:
+      - netscope-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_NETSCOPE_API_URL: http://127.0.0.1:8000
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+volumes:
+  netscope-data:

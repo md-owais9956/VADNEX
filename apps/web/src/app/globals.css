@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/*
+ * NetScope design tokens. Dark-first: black/charcoal surfaces, restrained
+ * cyan accent, semantic status colours used only for status.
+ */
+@theme {
+  --color-ns-bg: #0a0c0f;
+  --color-ns-surface: #111419;
+  --color-ns-raised: #171b21;
+  --color-ns-border: #232a33;
+  --color-ns-border-strong: #2f3843;
+  --color-ns-text: #e6eaef;
+  --color-ns-muted: #8a95a3;
+  --color-ns-faint: #5b6573;
+  --color-ns-accent: #22b8cf;
+  --color-ns-accent-dim: #12606d;
+  --color-ns-ok: #3fb950;
+  --color-ns-warn: #d29922;
+  --color-ns-error: #f85149;
+
+  /*
+   * Chart roles (dataviz reference palette, dark steps). Validated against
+   * the panel surface #111419 with validate_palette.js: all checks pass for
+   * the 8 slots on adjacent pairs and for the first 3 on all pairs.
+   * Slots are assigned in this fixed order, never cycled.
+   */
+  --color-ns-series-1: #338ced;
+  --color-ns-series-2: #e76624;
+  --color-ns-series-3: #00a888;
+  --color-ns-series-4: #d28e05;
+  --color-ns-series-5: #e24d8b;
+  --color-ns-series-6: #0aac23;
+  --color-ns-series-7: #9887ef;
+  --color-ns-series-8: #eb6263;
+  --color-ns-series-other: #6b7480;
+  --color-ns-grid: #1f252d;
+  --color-ns-axis: #3a434f;
+
+  /* Alert severity: status colours, always shown with an icon and a label. */
+  --color-ns-sev-high: #dc3c3d;
+  --color-ns-sev-medium: #f18a59;
+  --color-ns-sev-low: #fbb315;
+  --color-ns-sev-info: #8a95a3;
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ns-bg text-ns-text antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Large standalone figures use proportional digits; tables keep tabular. */
+  .ns-figure {
+    font-feature-settings: "tnum" 0;
+    font-variant-numeric: proportional-nums;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ns-accent;
+  }
+}

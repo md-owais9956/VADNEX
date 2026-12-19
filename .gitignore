@@ -1,0 +1,48 @@
+# Local toolchain (scripts/bootstrap-toolchain.ps1)
+.tools/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# C++ engine
+engine/build/
+engine/out/
+CMakeUserPresets.json
+compile_commands.json
+
+# Python API
+apps/api/.venv/
+apps/api/data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Web
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/coverage/
+apps/web/next-env.d.ts
+*.tsbuildinfo
+
+# Captures and databases are user data, never commit them by accident.
+# Curated fixtures live in tests/fixtures/pcap and are whitelisted.
+*.pcap
+*.pcapng
+!tests/fixtures/pcap/*.pcap
+!tests/fixtures/pcap/*.pcapng
+*.db
+*.db-wal
+*.db-shm
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

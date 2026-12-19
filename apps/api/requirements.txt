@@ -1,0 +1,7 @@
+# Runtime dependencies for the NetScope API.
+fastapi~=0.167.0
+uvicorn[standard]~=0.56.0
+pydantic~=2.14
+pydantic-settings~=2.16
+sqlalchemy~=2.1.10
+alembic~=1.20

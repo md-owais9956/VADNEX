@@ -1,0 +1,4 @@
+# Portable, admin-free C++ build toolchain (used by scripts/bootstrap-toolchain.ps1).
+cmake~=4.5
+ninja~=1.13
+ziglang~=0.17.1
