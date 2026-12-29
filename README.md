@@ -1,11 +1,11 @@
-# NetScope
+# VADNEX
 ---
 
 **Understand Your Network. See Every Connection.**
 
 
 
-NetScope is an open-source network monitoring platform: a C++20 packet engine, a FastAPI backend
+Vadnex is an open-source network monitoring platform: a C++20 packet engine, a FastAPI backend
 and a Next.js dashboard. It captures traffic live or analyses capture files, and shows protocols,
 devices, endpoints, throughput and explainable alerts. It is meant for networks you are
 authorized to monitor.
@@ -13,7 +13,7 @@ authorized to monitor.
 > **Version 1.0.0.** All seven planned milestones are implemented and tested (see
 > [Testing](#testing)). Live capture on Windows needs [Npcap](https://npcap.com) and has **not been
 > tested** with Npcap yet; it was tested on Linux with libpcap. Capture-file analysis works
-> everywhere without extra software. NetScope never shows simulated numbers as real traffic.
+> everywhere without extra software. Vadnex never shows simulated numbers as real traffic.
 
 ## Features
 
@@ -36,7 +36,7 @@ never shown by colour alone.
 
 ```mermaid
 flowchart LR
-    NIC[(Interface / .pcap)] --> E[netscope-engine<br/>C++20 · capture · parse · aggregate]
+    NIC[(Interface / .pcap)] --> E[Vadnex-engine<br/>C++20 · capture · parse · aggregate]
     E -- NDJSON over stdout pipe --> A[FastAPI backend<br/>sessions · storage · detection]
     A -- control over stdin pipe --> E
     A --> DB[(SQLite)]
@@ -110,7 +110,7 @@ in headless Chrome against a real API. The CI workflow in `.github/workflows` ha
 
 ## Security and privacy
 
-NetScope does not decrypt TLS, store payloads, extract credentials or send any packets;
+Vadnex does not decrypt TLS, store payloads, extract credentials or send any packets;
 discovery is passive. Everything binds to `127.0.0.1` by default, the API has **no
 authentication** (do not expose it on a network), and no component needs administrator rights.
 See [docs/security.md](docs/security.md) and [SECURITY.md](SECURITY.md).
@@ -140,7 +140,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Author
 
-NetScope is designed and developed by **MOHD OWAIS**.
+Vadnex is designed and developed by **MOHD OWAIS**.
 
 
 ## License
